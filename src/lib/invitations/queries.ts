@@ -19,6 +19,9 @@ const COLUMNS =
   "id, template_slug, title, slug, status, guest_mode, config, published_at, view_count, created_at, updated_at";
 
 export const getCurrentUser = cache(async () => {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    return null;
+  }
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;

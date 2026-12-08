@@ -1,0 +1,14 @@
+{
+  "slug": "mudrika",
+  "video": "preview.mp4",
+  "cover": "cover.webp",
+  "stills": [
+    "still-1.webp",
+    "still-2.webp",
+    "still-3.webp"
+  ],
+  "probe": "720,1280,16.633333",
+  "bytes": 1236507,
+  "tapped": true,
+  "pageErrors": []
+}

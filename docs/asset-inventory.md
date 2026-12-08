@@ -29,3 +29,36 @@ Each template folder was served locally with a range-supporting HTTP server and 
 - All external company references, vendor branding (including "Osprey Invites", "Balcony", "itsbalcony.com"), telemetry trackers, and hardcoded external domains were completely removed.
 - All absolute `/assets/` and source domain links converted to relative `./` local paths conforming to Content-Security-Policy rules in `next.config.ts`.
 - Music files: No audio tracks committed to Git; background music is configured and provided through the platform's self-hosted audio bridge.
+
+---
+
+## Additional 24 Wedding & Engagement Templates (Imported & Rebranded for Pratham Invitation)
+
+All 24 templates below were exported with full local art, fonts, and music (`private-templates/_aavjoo/` + `private-templates/music/`), bridged to Pratham Invitation's `sutra:*` studio/RSVP/media upload protocol, stripped of external brand references, and verified with zero 404s and zero external network requests.
+
+| Template Name | Slug | Category | Default Music Track |
+| --- | --- | --- | --- |
+| Chameli | `chameli` | Wedding | `piya-ghar-aavenge.mp3` |
+| Gauri Shankar | `gaurishankar` | Wedding | `piya-ghar-aavenge.mp3` |
+| Antarpat | `marathi` | Wedding | `vaaroon.m4a` |
+| Shiv Shakti | `shivshakti` | Wedding | `piya-ghar-aavenge.mp3` |
+| Kankotri | `kankotri` | Wedding | `madhanya.m4a` |
+| Sarovar | `sarovar` | Sikh Wedding | `tere-vaaste.mp3` |
+| Haveli | `haveli` | Wedding | `krishna-flute.m4a` |
+| Mandir | `mandir` | Wedding | `piya-ghar-aavenge.mp3` |
+| Khat | `khat` | Wedding | `tere-vaaste.mp3` |
+| Bagh | `bagh` | Wedding | `din-shagna-da.mp3` |
+| Gulmohar | `gulmohar` | Wedding | `raataan-lambiyan.mp3` |
+| Rajwada | `rajwada` | Wedding | `vaaroon.m4a` |
+| Mahal | `mahal` | Wedding | `raah-mein-unse-mulaqat.m4a` |
+| Gopuram | `gopuram` | South Indian Wedding | `vaaroon.m4a` |
+| Agni | `agni` | Wedding | `sajna.m4a` |
+| Noor | `noor-nikah` | Nikah | `kesariya.mp3` |
+| Phulkari | `phulkari` | Punjabi Wedding | `aaj-sajeya.mp3` |
+| Kolam | `kolam` | South Indian Wedding | `madhanya.m4a` |
+| Chameli Sagai | `chamelisagai` | Engagement | `din-shagna-da.mp3` |
+| Chandni | `chandni` | Engagement | `madhanya.m4a` |
+| Angoothi | `angoothi` | Engagement | `aaj-sajeya.mp3` |
+| Roka | `roka` | Engagement | `kabira-encore.mp3` |
+| Vachan | `vachan` | Engagement | `sajna.m4a` |
+| Mudrika | `mudrika` | Engagement | `kesariya.mp3` |

@@ -93,6 +93,31 @@
   --font-display: var(--nf-display), Georgia, serif;
   --font-deva: var(--nf-deva), var(--nf-display), serif;
   --font-mono: var(--nf-ui), system-ui, sans-serif;
+  --font-deva-script: var(--nf-deva), serif;
+}
+
+:root {
+  --font-deva: var(--nf-deva), "Tiro Devanagari Hindi", serif;
+  --font-pinyon: "Pinyon Script";
+  --font-great-vibes: "Great Vibes";
+  --font-dancing: "Dancing Script";
+  --font-alex-brush: "Alex Brush";
+  --font-parisienne: "Parisienne";
+  --font-amiri: "Amiri";
+  --font-gurmukhi: "Baloo Paaji 2";
+  --font-tamil: "Noto Serif Tamil";
+  --font-gujarati: "Noto Serif Gujarati";
+  --font-bodoni: "Bodoni Moda";
+  --font-rozha: "Rozha One";
+  --font-yeseva: "Yeseva One";
+}
+
+@keyframes kk-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+.kk-star {
+  animation: kk-twinkle 3.6s ease-in-out infinite;
 }
 
 html {

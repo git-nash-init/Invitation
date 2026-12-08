@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans, Tiro_Devanagari_Hindi } from "next/font/google";
 import { BRAND, SITE_URL } from "@/lib/brand";
+import "../../public/fonts/cards.css";
 import "./globals.css";
 
 const display = Cormorant_Garamond({

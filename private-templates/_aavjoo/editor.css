@@ -1,0 +1,290 @@
+/* Editor overlay styles for Aavjoo templates inside Pratham Invitation Studio */
+html.aav-editing body {
+  padding-top: 56px;
+}
+
+.aav-edit-section {
+  position: relative;
+}
+
+.aav-edit-section:hover {
+  outline: 1.5px dashed rgba(107, 15, 43, 0.35);
+  outline-offset: -2px;
+}
+
+.aav-sec-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 214, 107, 0.55);
+  background: rgba(74, 10, 30, 0.9);
+  color: #fff4e2;
+  font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.aav-sec-btn:hover {
+  transform: translateY(-1px);
+  background: #6b0f2b;
+}
+
+.aav-fab-edit {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 410;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 214, 107, 0.65);
+  background: #4a0a1e;
+  color: #ffd66b;
+  font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(42, 6, 16, 0.42);
+}
+
+.aav-fab-edit:hover {
+  background: #6b0f2b;
+}
+
+/* Modal / Drawer */
+.aav-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 460;
+  background: rgba(18, 6, 10, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .aav-modal-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+}
+
+.aav-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px 22px 0 0;
+  background: #fffaf2;
+  color: #2c1018;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .aav-modal {
+    border-radius: 22px;
+  }
+}
+
+.aav-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(107, 15, 43, 0.12);
+  background: #fff4e2;
+}
+
+.aav-modal-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #4a0a1e;
+}
+
+.aav-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(107, 15, 43, 0.08);
+  color: #4a0a1e;
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.aav-modal-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(107, 15, 43, 0.1);
+  background: #fffcf7;
+}
+
+.aav-tab {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(107, 15, 43, 0.18);
+  background: #fff;
+  color: #4a0a1e;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aav-tab.is-active {
+  background: #6b0f2b;
+  color: #ffd66b;
+  border-color: #6b0f2b;
+}
+
+.aav-modal-body {
+  padding: 18px 20px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aav-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.aav-field label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b0f2b;
+}
+
+.aav-field input,
+.aav-field textarea,
+.aav-field select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(107, 15, 43, 0.22);
+  background: #fff;
+  color: #2c1018;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.aav-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.aav-card-box {
+  border: 1px solid rgba(107, 15, 43, 0.16);
+  border-radius: 14px;
+  padding: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aav-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+  color: #4a0a1e;
+}
+
+.aav-btn-sm {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(107, 15, 43, 0.25);
+  background: #fff;
+  color: #6b0f2b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aav-btn-primary {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #6b0f2b;
+  color: #ffd66b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aav-btn-danger {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #f0b4b4;
+  background: #fff5f5;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aav-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.aav-gallery-item {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(107, 15, 43, 0.16);
+  aspect-ratio: 4/5;
+  background: #f5ece0;
+}
+
+.aav-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aav-gallery-actions {
+  position: absolute;
+  inset: auto 6px 6px;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.aav-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(107, 15, 43, 0.15);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}

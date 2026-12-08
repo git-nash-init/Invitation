@@ -40,7 +40,7 @@ export function cleanText(value: string, max = MAX_STRING): string {
 function isSafeRelativePath(v: string) {
   // template-relative asset paths such as media/x.webp or ../symbols/_ganesha.svg
   if (v.includes(":") || v.startsWith("/") || v.includes("\\")) return false;
-  if (v.split("/").some((seg) => seg === "..") && !/^(\.\.\/)(symbols|music|_platform)\//.test(v)) {
+  if (v.split("/").some((seg) => seg === "..") && !/^(\.\.\/)(symbols|music|_platform|_aavjoo)\//.test(v)) {
     return false;
   }
   return /^[A-Za-z0-9_\-./% ]+$/.test(v);

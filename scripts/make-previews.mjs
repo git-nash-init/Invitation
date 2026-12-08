@@ -31,7 +31,7 @@ const OUT = path.resolve("public/previews");
 
 // Every folder in private-templates/ with an index.html is a template (shared folders start with _ or are
 // listed in SHARED). A new template is picked up with no edit here.
-const SHARED = new Set(["symbols", "music"]);
+const SHARED = new Set(["symbols", "music", "_aavjoo"]);
 const ALL = (await fs.readdir(TEMPLATES, { withFileTypes: true }))
   .filter((d) => d.isDirectory() && !d.name.startsWith("_") && !SHARED.has(d.name))
   .filter((d) => statSync(path.join(TEMPLATES, d.name, "index.html"), { throwIfNoEntry: false }))
@@ -59,6 +59,30 @@ const OPTS = {
   "home-griha": { tap: "open the door", coverFrom: 1 },
   "home-keys": { tap: "unlock", coverFrom: 2, openWait: 4200 },
   "festive-lights": { tap: "light the diya", coverFrom: 2, openWait: 4200 },
+  chameli: { tap: "tap the seal to open", openWait: 3600 },
+  gaurishankar: { tap: "tap anywhere to open", settle: 8000, openWait: 3600 },
+  marathi: { tap: "tap to draw the curtain", settle: 2500, openWait: 4800 },
+  shivshakti: { tap: "tap here", openWait: 6600 },
+  kankotri: { tap: "tap to light the diyas", openWait: 5600 },
+  sarovar: { tap: "tap the ring to open", settle: 5000, openWait: 3400 },
+  haveli: { tap: "tap the seal to open the doors", openWait: 3400 },
+  mandir: { tap: "tap the seal to open the doors", openWait: 3400 },
+  khat: { tap: "tap the seal to open", openWait: 3400 },
+  bagh: { tap: "tap the seal to open the doors", openWait: 3400 },
+  gulmohar: { tap: "tap the seal to open", openWait: 3400 },
+  rajwada: { tap: "tap the seal to open", settle: 5000, openWait: 3400 },
+  mahal: { tap: "tap the seal to open the doors", settle: 2500, openWait: 3400 },
+  gopuram: { tap: "tap the seal to open the doors", settle: 2500, openWait: 3400 },
+  agni: { tap: "tap the circle to open", openWait: 3400 },
+  "noor-nikah": { tap: "tap the moon to open", openWait: 3400 },
+  phulkari: { tap: "tap to open the dupatta", settle: 5000, openWait: 3400 },
+  kolam: { tap: "tap the kolam to step inside", openWait: 3400 },
+  chamelisagai: { tap: "tap the seal to open", coverFrom: 3, openWait: 3600 },
+  chandni: { tap: "tap the seal to open the doors", openWait: 3400 },
+  angoothi: { tap: "tap the seal to open", openWait: 3400 },
+  roka: { tap: "tap the seal to open", settle: 5000, openWait: 3400 },
+  vachan: { tap: "tap the seal to open the doors", coverFrom: 3, openWait: 3400 },
+  mudrika: { tap: "tap the seal to open", coverFrom: 3, openWait: 3400 },
 };
 const opt = (slug, key, dflt) => OPTS[slug]?.[key] ?? dflt;
 const args = process.argv.slice(2);
@@ -136,7 +160,7 @@ async function captureStills(browser, slug, dir, errors) {
   const page = await openPage(browser, `${BASE}/t/local/${slug}/`, errors);
   const stills = [];
   try {
-    await sleep(1200);
+    await sleep(Math.max(1200, opt(slug, "settle", 0)));
     stills.push(await shot(page, dir, 1));
     const tapped = await tapToOpen(page, opt(slug, "tap", "tap to open"));
     await sleep(tapped ? opt(slug, "openWait", 3200) : 800);
@@ -161,7 +185,7 @@ async function captureVideo(browser, slug, raw, errors) {
     const recorder = await page.screencast({ path: raw, speed: 1 });
     await sleep(1600);
     const tapped = await tapToOpen(page, opt(slug, "tap", "tap to open"));
-    await sleep(tapped ? 3200 : 800);
+    await sleep(tapped ? opt(slug, "openWait", 3200) : 800);
     for (let i = 0; i < 16; i++) {
       await page.mouse.wheel({ deltaY: 420 });
       await sleep(650);
