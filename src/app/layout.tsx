@@ -3,6 +3,7 @@ import { Cormorant_Garamond, DM_Sans, Tiro_Devanagari_Hindi } from "next/font/go
 import { BRAND, SITE_URL } from "@/lib/brand";
 import "../../public/fonts/cards.css";
 import "./globals.css";
+import { TimeMachineScroll } from "../components/TimeMachineScroll";
 
 const display = Cormorant_Garamond({
   variable: "--nf-display",
@@ -54,7 +55,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${deva.variable} ${ui.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <TimeMachineScroll />
+        {children}
+      </body>
     </html>
   );
 }
